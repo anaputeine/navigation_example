@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:navigation_example/model/home_page_colours.dart';
 
 class ColourChoicePage extends StatelessWidget {
   const ColourChoicePage({super.key});
@@ -12,10 +13,7 @@ class ColourChoicePage extends StatelessWidget {
           crossAxisAlignment: .center,
           children: [
             Text("choose a color:"),
-            _ColourChangeButton(name: "pink", color: Colors.pink.shade100),
-            _ColourChangeButton(name: "green", color: Colors.green.shade200),
-            _ColourChangeButton(name: "blue", color: Colors.blue.shade200),
-            _ColourChangeButton(name: "grey", color: Colors.grey.shade400),
+            ...HomePageColours.values.map((item) => _ColourChangeButton(name: item.name, color: item.color)),
           ],
         ),
       ),
